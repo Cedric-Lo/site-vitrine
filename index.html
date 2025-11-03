@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="Votre comptabilité en toute confiance" name="description">
+    <title>MyGespro - Gestion et Comptabilité</title>
+	<link rel="icon" type="image/png" href="https://www.arcolib.fr/sites/default/files/2025-07/logo_my_%403x.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables et styles de base */
+        :root {
+            --primary: #50d6aa;
+            --primary-dark: #32a37e;
+            --secondary: #252b2d;
+            --light: #f9f9f9;
+            --gray: #e0e0e0;
+            --dark: #333;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://primary.jwwb.nl/pexels/88/8872508.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+  
+        /* Qui sommes-nous ? Section */
+        .sommes {
+            background-color: #f0f5ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sommes-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .sommes-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .sommes-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+  
+        /* Articles Carousel Section */
+        .articles {
+            background-color: #f0f5ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .articles-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .articles-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .articles-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .article-card {
+            min-width: 350px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin: 0 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .article-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .article-content {
+            padding: 25px;
+        }
+        
+        .article-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .article-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .article-date {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            border: none;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .prev {
+            left: -25px;
+        }
+        
+        .next {
+            right: -25px;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: var(--primary);
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: white;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            background-color: #f9f9f9;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer.show {
+            max-height: 200px;
+            padding: 20px;
+        }
+        
+        .faq-icon {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-icon.rotate {
+            transform: rotate(180deg);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to right, var(--secondary) 50%, white 50%);
+            padding: 0;
+        }
+        
+        .contact-container {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 15px;
+            min-width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .contact-info, .contact-form {
+                width: 100%;
+                padding: 40px;
+            }
+            
+            .contact {
+                background: var(--secondary);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .prev {
+                left: 0;
+            }
+            
+            .next {
+                right: 0;
+            }
+            
+            .article-card {
+                min-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .article-card {
+                min-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!--<a href="#" class="logo">MyGespro</a>-->
+			<a href="#" class="logo"> <img src="https://www.arcolib.fr/sites/default/files/2025-07/logo-my-gespro%403x.png" style="object-fit: cover; width: 250px; height: Auto; border-radius: 8px;"></a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil">Accueil</a></li>
+				<li><a href="#sommes">Qui sommes-nous ?</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#articles">Actualités</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container hero-content">
+            <h1>Votre comptabilité en toute confiance</h1>
+            <p>MyGespro accompagne les TPE et PME dans leur gestion administrative et comptable pour une croissance sereine et durable.</p>
+            <a href="#contact" class="btn">Prendre rendez-vous</a>
+        </div>
+    </section>
+
+    <section class="sommes" id="sommes">
+        <div class="container">
+			<h2 class="section-title text-center">Qui sommes-nous ?</h2>
+            <p>MyGespro est une Association de Gestion et de Comptabilité (AGC) au service des artisans, commerçants et professionnels libéraux. Créée à l’initiative de membres fondateurs engagés – l’OGA GESTUNION, l’OGA ARCOLIB, et le syndicat des chirurgiens-dentistes – notre structure repose sur une solide expertise et une volonté commune d’offrir un accompagnement fiable, personnalisé et conforme aux exigences réglementaires.<br></p>
+			<p>Forte de plus de 40 ans d’expérience dans le domaine comptable et dans la relation de confiance avec l’administration fiscale, notre équipe s’engage au quotidien aux côtés de ses adhérents pour les guider à chaque étape de la vie de leur entreprise :<br>
+			<b>de la création à la transmission, en passant par le pilotage de l’activité.</b><br></p>
+			<p>Notre approche se distingue par une écoute attentive, une connaissance approfondie des spécificités des professions libérales, et un engagement fort pour la conformité fiscale et la tranquillité de nos adhérents.</p>
+			<p>Rejoindre MyGespro, c’est faire le choix d’un partenaire de confiance, indépendant, professionnel, et à taille humaine.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title text-center">Nos Services</h2>
+            <p class="section-subtitle text-center">Nous proposons des solutions complètes pour simplifier votre gestion d'entreprise</p>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3>Gestion administrative</h3>
+                    <p>Simplifiez vos tâches administratives quotidiennes pour vous concentrer sur votre cœur de métier.</p>
+                    <a href="#" class="btn">En savoir plus</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Comptabilité sur mesure</h3>
+                    <p>Des solutions comptables adaptées à la taille et aux besoins spécifiques de votre entreprise.</p>
+                    <a href="#" class="btn">En savoir plus</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Création et transmission d'entreprise</h3>
+                    <p>Accompagnement dans le choix du statut juridique ainsi que les formalités de création ou de cession d'entreprise.</p>
+                    <a href="#" class="btn">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Carousel Section -->
+    <section class="articles" id="articles">
+        <div class="container">
+            <div class="articles-header">
+                <h2>Gérer, comprendre, avancer : votre AGC à vos côtés.</h2>
+                <p>Découvrez nos derniers articles et conseils pour optimiser la gestion de votre entreprise</p>
+            </div>
+            
+            <div class="carousel-container">
+                <button class="carousel-btn prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel" id="carousel">
+                    <div class="article-card">
+                        <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="article-content">
+                            <span class="article-date">15 juin 2025</span>
+                            <h3>Auto-entrepreneurs : tout savoir sur vos obligations fiscales</h3>
+                            <p>Déclarez correctement votre chiffre d'affaires, comprenez le versement libératoire et évitez les erreurs courantes.</p>
+                            <a href="Autoentrepreneur.html" class="btn">Lire l'article</a>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="article-content">
+                            <span class="article-date">8 juin 2025</span>
+                            <h3>Les 5 erreurs comptables à éviter pour les TPE</h3>
+                            <p>Un guide pratique pour identifier et corriger les erreurs comptables courantes qui peuvent coûter cher aux petites entreprises.</p>
+                            <a href="erreur_a_eviter.html" class="btn">Lire l'article</a>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="article-content">
+                            <span class="article-date">1 juin 2025</span>
+                            <h3>Gagnez du temps et simplifiez votre comptabilité avec mygespro.pilotz.fr</h3>
+                            <p>La plateforme connectée pour préparer votre saisie comptable.</p>
+                            <a href="mygespro_pilotz.html" class="btn">Lire l'article</a>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="article-content">
+                            <span class="article-date">25 mai 2025</span>
+                            <h3>Les avantages fiscaux pour les entreprises écoresponsables</h3>
+                            <p>Découvrez comment votre engagement écologique peut se traduire par des avantages fiscaux significatifs pour votre entreprise.</p>
+                            <a href="Ecoresponsable.html" class="btn">Lire l'article</a>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <div class="article-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="article-content">
+                            <span class="article-date">18 mai 2025</span>
+                            <h3>Préparer sa retraite en tant que dirigeant de TPE</h3>
+                            <p>Un guide complet pour anticiper et préparer sereinement votre retraite tout en sécurisant l'avenir de votre entreprise.</p>
+                            <a href="Retraite_dirigeant.html" class="btn">Lire l'article</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="carousel-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title text-center">Foire aux questions</h2>
+            <p class="section-subtitle text-center">Retrouvez les réponses aux questions les plus fréquemment posées par nos clients</p>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Qu'est-ce qu'une AGC ?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Une Association de Gestion et de Comptabilité (AGC) est une structure qui accompagne les TPE, indépendants et professions libérales dans la gestion administrative et comptable de leur activité.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Quels sont les avantages de faire appel à MyGespro ?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        MyGespro vous offre un accompagnement personnalisé, des conseils d'experts et une gestion rigoureuse de vos obligations comptables et administratives.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Comment puis-je souscrire à vos services ?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Il vous suffit de nous contacter via notre formulaire de contact ou de nous appeler directement pour discuter de vos besoins et obtenir un devis personnalisé.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Puis-je bénéficier d'un accompagnement personnalisé ?
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolument, chaque client bénéficie d'un suivi personnalisé adapté à ses besoins spécifiques.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Contactez-nous</h2>
+                
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Adresse</h3>
+                            <p>15 Avenue Trudaine<br>75009 Paris, France</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>+33 1 42 82 06 20</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contact@mygespro.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+				<form id="contactForm" action="contact.php" method="POST">
+					<div class="form-group">
+						<label for="name">Nom complet</label>
+						<input type="text" id="name" name="name" class="form-control" required>
+					</div>
+					
+					<div class="form-group">
+						<label for="email">Adresse email</label>
+						<input type="email" id="email" name="email" class="form-control" required>
+					</div>
+					
+					<div class="form-group">
+						<label for="phone">Téléphone</label>
+						<input type="tel" id="phone" name="phone" class="form-control">
+					</div>
+					
+					<div class="form-group">
+						<label for="message">Message</label>
+						<textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+					</div>
+					
+					<button type="submit" class="btn">Envoyer le message</button>
+				</form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>MyGespro</h3>
+                    <p>Votre partenaire en gestion administrative et comptable pour les TPE et PME.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#articles">Actualités</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Nos services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Gestion administrative</a></li>
+                        <li><a href="#">Comptabilité sur mesure</a></li>
+                        <li><a href="#">Conseils financiers</a></li>
+                        <li><a href="#">Audit comptable</a></li>
+                        <li><a href="#">Formation gestion</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 15 Avenue Trudaine, 75009 PARIS</li>
+                        <li><i class="fas fa-phone"></i> +33 1 42 82 06 20</li>
+                        <li><i class="fas fa-envelope"></i> contact@mygespro.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 MyGespro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('.faq-icon');
+                
+                // Toggle current answer
+                answer.classList.toggle('show');
+                icon.classList.toggle('rotate');
+                
+                // Close other answers
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    if (otherAnswer !== answer && otherAnswer.classList.contains('show')) {
+                        otherAnswer.classList.remove('show');
+                        otherAnswer.previousElementSibling.querySelector('.faq-icon').classList.remove('rotate');
+                    }
+                });
+            });
+        });
+        
+        // Carousel functionality
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentIndex = 0;
+        const cardWidth = 350 + 30; // Card width + margin
+        
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+            
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = indicators.length - 1;
+            }
+            updateCarousel();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < indicators.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        });
+        
+        // Click on indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+            });
+        });
+        
+        // Auto rotate carousel
+        setInterval(() => {
+            if (currentIndex < indicators.length - 1) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        }, 5000);
+        
+        // Contact form submission
+        //const contactForm = document.getElementById('contactForm');
+        //contactForm.addEventListener('submit', (e) => {
+        //    e.preventDefault();
+        //    alert('Merci pour votre message ! Nous vous contacterons très rapidement.');
+        //    contactForm.reset();
+        //});
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

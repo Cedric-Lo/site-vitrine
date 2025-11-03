@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta content="Les 5 erreurs comptables à éviter pour les TPE" name="description">
+    <title>Les 5 erreurs comptables à éviter pour les TPE | MYGESPRO</title>
+    <link rel="icon" type="image/png" href="https://www.arcolib.fr/sites/default/files/2025-07/logo_my_%403x.png">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #50d6aa;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --highlight-bg: #e8f4fc;
+            --footer-bg: #2c3e50;
+            --white: #ffffff;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            max-width: 200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            background-image: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                            url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Article Content */
+        article {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            color: var(--white);
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .error-block {
+            background-color: #fff5f5;
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .solution-block {
+            background-color: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .error-title {
+            color: #e53e3e;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .solution-title {
+            color: #38a169;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 30px auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .conclusion {
+            background-color: var(--highlight-bg);
+            padding: 25px;
+            border-left: 4px solid var(--accent-color);
+            margin: 40px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            article {
+                padding: 30px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            article {
+                padding: 20px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Les 5 erreurs comptables à éviter pour les TPE</h1>
+            <p>Un guide pratique pour identifier et corriger les erreurs qui peuvent coûter cher à votre entreprise</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <article>
+            <p>Gérer la comptabilité d'une petite entreprise peut s'avérer complexe, surtout lorsque l'on porte plusieurs casquettes. Voici les 5 erreurs les plus courantes que nous observons chez les TPE, et surtout comment les éviter pour protéger votre trésorerie et votre tranquillité d'esprit.</p>
+            
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Entrepreneur stressé devant ses documents comptables" title="Une comptabilité mal gérée peut devenir source de stress">
+            
+            <h2>1. Mélanger comptes personnels et professionnels</h2>
+            
+            <div class="error-block">
+                <div class="error-title">⚠️ Erreur fréquente</div>
+                <p>Utiliser son compte courant personnel pour les dépenses professionnelles, ou inversement. Cette pratique rend le suivi comptable extrêmement difficile et peut poser problème en cas de contrôle fiscal.</p>
+            </div>
+            
+            <div class="solution-block">
+                <div class="solution-title">✅ Solution</div>
+                <p>Ouvrez un compte bancaire dédié à votre activité et utilisez une carte bancaire professionnelle. Pour les auto-entrepreneurs, même sans obligation légale, cette séparation vous facilitera grandement la vie.</p>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1550565118-3a14e8d0386f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Carte bancaire professionnelle et personnelle séparées" title="Séparer clairement vos comptes personnels et professionnels">
+            
+            <h2>2. Négliger la conservation des justificatifs</h2>
+            
+            <div class="error-block">
+                <div class="error-title">⚠️ Erreur fréquente</div>
+                <p>Ne pas archiver les factures, tickets de caisse ou relevés bancaires, ou les stocker de manière désorganisée. En France, vous devez conserver ces documents pendant 10 ans pour les pièces comptables.</p>
+            </div>
+            
+            <div class="solution-block">
+                <div class="solution-title">✅ Solution</div>
+                <p>Mettez en place un système de classement rigoureux :</p>
+                <ul>
+                    <li>Numérisez systématiquement tous vos documents</li>
+                    <li>Utilisez un logiciel de gestion documentaire ou un classeur cloud</li>
+                    <li>Établissez une nomenclature claire (ex: "2025-04_Facture_Fournisseur_X")</li>
+                </ul>
+            </div>
+            
+            <h2>3. Oublier les déclarations sociales et fiscales</h2>
+            
+            <div class="error-block">
+                <div class="error-title">⚠️ Erreur fréquente</div>
+                <p>Manquer les dates limites de déclaration (TVA, CFE, charges sociales...) entraîne des pénalités qui peuvent alourdir considérablement vos charges.</p>
+            </div>
+            
+            <div class="solution-block">
+                <div class="solution-title">✅ Solution</div>
+                <p>Créez un calendrier fiscal avec toutes les échéances et activez des rappels :</p>
+                <ul>
+                    <li>Utilisez l'outil "Mon Calendrier" sur impots.gouv.fr</li>
+                    <li>Configurez des alertes dans votre agenda</li>
+                    <li>Déléguez cette veille à votre expert-comptable</li>
+                </ul>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a7d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Calendrier avec dates importantes marquées" title="Un calendrier fiscal bien organisé évite les oublis coûteux">
+            
+            <h2>4. Sous-estimer la trésorerie</h2>
+            
+            <div class="error-block">
+                <div class="error-title">⚠️ Erreur fréquente</div>
+                <p>Ne pas anticiper les décalages de trésorerie entre les encaissements clients et les paiements des charges. C'est l'une des premières causes de difficultés financières chez les TPE.</p>
+            </div>
+            
+            <div class="solution-block">
+                <div class="solution-title">✅ Solution</div>
+                <p>Établissez un prévisionnel trimestriel :</p>
+                <ul>
+                    <li>Listez toutes vos charges fixes (loyer, abonnements, salaires...)</li>
+                    <li>Anticipez les paiements clients (retards fréquents)</li>
+                    <li>Prévoyez une marge de sécurité (au moins 3 mois de charges)</li>
+                </ul>
+            </div>
+            
+            <h2>5. Gérer sa comptabilité sans accompagnement</h2>
+            
+            <div class="error-block">
+                <div class="error-title">⚠️ Erreur fréquente</div>
+                <p>Vouloir tout faire soi-même pour économiser les honoraires comptables, au risque de commettre des erreurs coûteuses ou de passer à côté d'optimisations.</p>
+            </div>
+            
+            <div class="solution-block">
+                <div class="solution-title">✅ Solution</div>
+                <p>Même pour une petite structure, un accompagnement adapté est précieux :</p>
+                <ul>
+                    <li>Optez pour un forfait comptable adapté aux TPE (à partir de 100€/mois)</li>
+                    <li>Utilisez des outils connectés (mygespro.pilotz.fr, etc.)</li>
+                    <li>Planifiez un bilan trimestriel avec un professionnel</li>
+                </ul>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Expert-comptable travaillant avec un entrepreneur" title="Un accompagnement professionnel fait gagner du temps et de l'argent">
+            
+            <div class="conclusion">
+                <h3>Conclusion : Prévenir plutôt que guérir</h3>
+                <p>Ces erreurs comptables, bien que fréquentes, peuvent avoir des conséquences lourdes pour votre entreprise. En mettant en place dès maintenant des processus simples et en vous entourant des bons outils et conseillers, vous transformerez votre comptabilité d'une source de stress en un véritable outil de pilotage de votre activité.</p>
+                <p><strong>Besoin d'un audit de vos pratiques comptables ?</strong> Nos experts MYGESPRO peuvent vous aider à identifier les points d'amélioration spécifiques à votre situation.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>MYGESPRO - Association de Gestion et de Comptabilité</p>
+            <p>© 2025 - Tous droits réservés</p>
+        </div>
+    </footer>
+</body>
+</html>

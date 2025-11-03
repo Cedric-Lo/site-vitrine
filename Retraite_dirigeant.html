@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparer sa retraite en tant que dirigeant de TPE | MYGESPRO</title>
+	<link rel="icon" type="image/png" href="https://www.arcolib.fr/sites/default/files/2025-07/logo_my_%403x.png">
+   <style>
+        :root {
+            --primary-color: white;
+            --secondary-color: #50d6aa;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --highlight-bg: #e8f4fc;
+            --footer-bg: #2c3e50;
+            --white: #ffffff;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            max-width: 1200px;
+            overflow-x: hidden;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            max-width: 200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                            url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 40px 0;
+        }
+        
+        section {
+            margin-bottom: 40px;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: #32a37e;
+            font-size: 1.3rem;
+            margin: 25px 0 10px;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .highlight {
+            background-color: var(--highlight-bg);
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin: 20px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .faq {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .cta {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .cta:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .logo {
+                max-width: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+		<section class="hero" id="accueil">
+			<div class="container hero-content">
+				<h1>Préparer sa retraite en tant que dirigeant de TPE</h1>
+				<p>Un guide complet pour anticiper et préparer sereinement votre retraite tout en sécurisant l'avenir de votre entreprise</p>
+			</div>
+		</section>
+    </header>
+
+    <section>
+        <h2>Introduction</h2>
+        <p>En tant que dirigeant d'une <strong>Très Petite Entreprise (TPE)</strong>, vous avez consacré des années à bâtir et développer votre activité. Cependant, la retraite est une étape inévitable qu'il faut anticiper avec soin pour garantir une transition sereine, tant sur le plan personnel que professionnel.</p>
+        
+		<img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dirigeant de TPE préparant sa retraite">
+        
+        <p>Préparer sa retraite en tant que chef d'entreprise ne se limite pas à cotiser pour sa pension. Cela implique aussi de <strong>sécuriser l'avenir de son entreprise</strong>, optimiser sa fiscalité, et choisir la meilleure stratégie de transmission ou de cession.</p>
+        <div class="highlight">
+            <p>Dans ce guide complet, nous aborderons :</p>
+            <ul>
+                <li>Les régimes de retraite pour dirigeants de TPE</li>
+                <li>L'épargne retraite complémentaire</li>
+                <li>La transmission ou la cession de son entreprise</li>
+                <li>Les pièges fiscaux à éviter</li>
+                <li>Les solutions pour pérenniser son activité après son départ</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>1. Comprendre les régimes de retraite des dirigeants de TPE</h2>
+        
+        <h3>a) Le régime général de la Sécurité Sociale (SSI)</h3>
+        <p>La plupart des dirigeants de TPE (auto-entrepreneurs, gérants majoritaires de SARL, etc.) dépendent du <strong>régime général de la Sécurité Sociale</strong> pour leur retraite de base. Les cotisations sont calculées sur les revenus professionnels déclarés.</p>
+        
+        <div class="highlight">
+            <p><strong>Points clés :</strong></p>
+            <ul>
+                <li><strong>Taux de remplacement</strong> : Environ 50% du salaire moyen des 25 meilleures années (plafonné).</li>
+                <li><strong>Âge légal de départ</strong> : Entre 62 et 67 ans selon l'année de naissance.</li>
+                <li><strong>Surcote et décote</strong> : Possibilité de partir plus tôt (avec décote) ou plus tard (avec surcote).</li>
+            </ul>
+        </div>
+        
+        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Graphique montrant les différents régimes de retraite">
+        
+        <h3>b) Le régime complémentaire (CIPAV ou RSI devenu Sécurité Sociale des Indépendants)</h3>
+        <p>Les indépendants et dirigeants cotisent également à un <strong>régime complémentaire obligatoire</strong> (CIPAV pour certaines professions libérales, Sécurité Sociale des Indépendants pour les commerçants et artisans).</p>
+        
+        <div class="highlight">
+            <p><strong>Points clés :</strong></p>
+            <ul>
+                <li><strong>Calcul des droits</strong> : Basé sur un système de points accumulés au fil des années.</li>
+                <li><strong>Montant variable</strong> : Dépend des cotisations versées.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Optimiser son épargne retraite en tant que dirigeant</h2>
+        <p>Le régime obligatoire des indépendants offre souvent des pensions modestes. Il est donc crucial de <strong>constituer une épargne complémentaire</strong>.</p>
+        
+        <h3>a) Le PER (Plan d'Épargne Retraite)</h3>
+        <p>Le <strong>PER</strong> permet de se constituer un capital ou une rente viagère, avec des avantages fiscaux :</p>
+        <ul>
+            <li><strong>Déductibilité des versements</strong> (dans la limite de 10% du revenu professionnel).</li>
+            <li><strong>Imposition différée</strong> au moment de la retraite (taux possiblement plus faible).</li>
+        </ul>
+    </section>
+
+    <section class="faq">
+        <h2>FAQ – Questions fréquentes sur la retraite du dirigeant de TPE</h2>
+        
+        <h3>Quel est le montant moyen d'une retraite de dirigeant de TPE ?</h3>
+        <p>Cela dépend des cotisations versées, mais en moyenne entre <strong>1 000 € et 2 500 €</strong> par mois.</p>
+        
+        <h3>Peut-on cumuler retraite et revenus d'une entreprise transmise ?</h3>
+        <p>Oui, mais sous conditions (notamment si vous restez en tant que consultant ou associé minoritaire).</p>
+    </section>
+
+    <section>
+        <h2>Conclusion : Comment sécuriser sa retraite et l'avenir de sa TPE ?</h2>
+        <p>Préparer sa retraite en tant que dirigeant de TPE nécessite une <strong>double stratégie</strong> :</p>
+        <ol>
+            <li><strong>Optimiser ses droits à la retraite</strong> (régime de base + complémentaire + épargne).</li>
+            <li><strong>Préparer la transmission ou la cession</strong> (familiale, externe ou liquidation).</li>
+        </ol>
+        
+    </section>
+
+    <footer>
+        <p>MYGESPRO - Association de Gestion et de Comptabilité</p>
+        <p>© 2025 - Tous droits réservés</p>
+    </footer>
+</body>
+</html>

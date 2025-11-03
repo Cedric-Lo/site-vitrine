@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta content="Gagnez du temps et simplifiez votre comptabilité avec mygespro.pilotz.fr" name="description">
+    <title>Pilotz.fr - Simplifiez votre comptabilité | MYGESPRO</title>
+    <link rel="icon" type="image/png" href="https://www.arcolib.fr/sites/default/files/2025-07/logo_my_%403x.png">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #50d6aa;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --highlight-bg: #e8f4fc;
+            --footer-bg: #2c3e50;
+            --white: #ffffff;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            max-width: 100%;
+            overflow-x: hidden;
+            padding: 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            max-width: 200px;
+            margin: 0 auto;
+            padding: 15px 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            background-image: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                            url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 0 0 40px;
+        }
+        
+        article {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            color: var(--white);
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+        
+        h4 {
+            font-size: 1.3rem;
+            margin: 25px 0 10px;
+            color: var(--primary-color);
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            background-color: var(--highlight-bg);
+            padding: 25px;
+            border-left: 4px solid var(--accent-color);
+            margin: 30px 0;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .highlight p {
+            margin-bottom: 0;
+        }
+        
+        .case-study {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+        
+        .case-study h4 {
+            color: var(--secondary-color);
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+            margin: 30px 0;
+        }
+        
+        .step {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+        }
+        
+        .step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .cta {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .cta:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            article {
+                padding: 30px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            article {
+                padding: 20px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            p, li {
+                font-size: 1rem;
+            }
+            
+            .highlight {
+                padding: 15px;
+            }
+            
+            .step {
+                padding-left: 40px;
+            }
+            
+            .step:before {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Gagnez du temps et simplifiez votre comptabilité avec mygespro.pilotz.fr</h1>
+            <p>La plateforme connectée pour préparer votre saisie comptable</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <article>
+            <h2>Introduction</h2>
+            <p>Dans un monde professionnel en constante évolution, où le temps est une ressource aussi précieuse que rare, optimiser les processus administratifs est devenu une nécessité. Pour les entrepreneurs, professions libérales, artisans ou auto-entrepreneurs, la gestion comptable reste souvent un casse-tête chronophage et anxiogène. Les relances pour récupérer les pièces, les oublis de justificatifs, les échanges interminables par e-mail ou téléphone avec l'expert-comptable... tout cela freine la productivité et augmente le risque d'erreur ou de retard dans les obligations fiscales.</p>
+            
+            <div class="highlight">
+                <p>Face à ces constats, nous proposons désormais à nos clients de préparer leur saisie comptable via la plateforme mygespro.pilotz.fr. C'est une solution intuitive, sécurisée, et conforme aux normes bancaires françaises. Ce service, proposé en complément de notre mission comptable, est facturé en plus, mais il permet un gain de temps substantiel pour toutes les parties : vous, votre comptable, et vos équipes.</p>
+            </div>
+
+            <h2>1. Pourquoi changer sa manière de transmettre ses pièces comptables ?</h2>
+            
+            <h3>1.1 Le constat : une gestion souvent manuelle, dispersée et source de tensions</h3>
+            <p>Dans de nombreux cas, la préparation de la saisie comptable repose encore sur :</p>
+            <ul>
+                <li>Des classeurs physiques remis chaque mois ou trimestre au cabinet comptable</li>
+                <li>Des e-mails avec des pièces jointes mal nommées</li>
+                <li>Des photos de tickets envoyées en vrac</li>
+                <li>Des justificatifs oubliés</li>
+                <li>Des relevés bancaires manquants</li>
+                <li>Des échanges par téléphone pour comprendre certains mouvements</li>
+            </ul>
+            
+            <h3>1.2 L'enjeu : fluidifier, automatiser, fiabiliser</h3>
+            <p>Pour améliorer ce processus, il faut une solution qui permette :</p>
+            <ul>
+                <li>Une transmission fluide des pièces</li>
+                <li>Une centralisation des documents par mois ou par nature</li>
+                <li>Une traçabilité de ce qui a été envoyé ou non</li>
+                <li>Une meilleure compréhension des flux bancaires</li>
+                <li>Une collaboration efficace entre le client et le cabinet</li>
+                <li>Une interface simple et rapide à utiliser, même pour les non-initiés à la comptabilité</li>
+            </ul>
+            
+            <div class="highlight">
+                <p>C'est exactement ce que propose mygespro.pilotz.fr.</p>
+            </div>
+
+            <h2>2. Qu'est-ce que mygespro.pilotz.fr ?</h2>
+            
+            <h3>2.1 Une application française dédiée à la préparation comptable</h3>
+            <p>mygespro.pilotz.fr est une application web pensée pour préparer et organiser les pièces justificatives comptables de façon fluide, simple et collaborative. Elle a été conçue par des professionnels de la comptabilité pour répondre à un besoin très concret : éviter la perte de temps et les allers-retours liés à la collecte et à la compréhension des flux comptables.</p>
+            
+            <p>Son objectif : permettre à l'utilisateur (vous, entrepreneur ou gestionnaire) de déposer les documents comptables en ligne, en les associant aux bons flux bancaires, dans une interface claire.</p>
+            
+            <h3>2.2 Une plateforme sécurisée et hébergée en France</h3>
+            <p>La plateforme est hébergée en France, dans des datacenters sécurisés, conformes aux normes bancaires françaises et à la réglementation RGPD. Elle bénéficie de connexions chiffrées (HTTPS/TLS), d'un stockage redondant et sécurisé, et d'une infrastructure pensée pour garantir la confidentialité des données financières.</p>
+            
+            <h2>3. Les fonctionnalités clés de mygespro.pilotz.fr</h2>
+            
+            <h3>3.1 Connexion automatique aux comptes bancaires</h3>
+            <p>Grâce à une connexion sécurisée via une API bancaire agréée DSP2, vous pouvez synchroniser votre compte bancaire avec l'application. Cela permet de :</p>
+            <ul>
+                <li>Récupérer automatiquement les lignes de votre relevé bancaire</li>
+                <li>Afficher chaque opération dans l'interface</li>
+                <li>Visualiser les flux à justifier</li>
+            </ul>
+            <p>Cela évite les imports de fichiers, les erreurs de saisie, ou les oublis de justificatifs.</p>
+            
+            <h3>3.2 Dépôt des justificatifs associés à chaque flux</h3>
+            <p>Pour chaque mouvement bancaire, vous pouvez :</p>
+            <ul>
+                <li>Déposer un justificatif (facture d'achat, ticket, note de frais, etc.)</li>
+                <li>Ajouter un commentaire ou une explication si nécessaire</li>
+                <li>Lier plusieurs documents à un même flux (ex : devis + facture + preuve de paiement)</li>
+            </ul>
+            
+            <h3>3.3 Interface simple et rapide</h3>
+            <p>L'ergonomie a été pensée pour que chacun puisse utiliser mygespro.pilotz.fr sans connaissance comptable. L'interface est intuitive, rapide, compatible avec mobile, tablette et ordinateur.</p>
+            
+            <div class="highlight">
+                <p>Vous voyez en un coup d'œil :</p>
+                <ul>
+                    <li>Les opérations à catégoriser</li>
+                    <li>Les pièces à déposer</li>
+                    <li>Les mois complets ou incomplets</li>
+                </ul>
+            </div>
+            
+            <h3>3.4 Tableau de bord et suivi de complétude</h3>
+            <p>Un tableau de bord vous permet de suivre le niveau d'avancement de votre activité avec des graphiques détaillés par catégories.</p>
+            
+            <h2>4. Un service facturé, mais rentable pour tous</h2>
+            
+            <h3>4.1 Pourquoi ce service est-il payant ?</h3>
+            <p>La mise en place et l'utilisation de mygespro.pilotz.fr représentent un investissement de la part du cabinet : abonnement à la plateforme, paramétrage, accompagnement, support... C'est pourquoi ce service est proposé en supplément de la mission comptable.</p>
+            
+            <div class="highlight">
+                <p>Mais attention : il ne s'agit pas d'un coût, il s'agit d'un investissement rentable, pour vous comme pour nous.</p>
+            </div>
+            
+            <h3>4.2 Ce que vous gagnez</h3>
+            <ul>
+                <li><strong>Moins de stress</strong> : vous savez exactement ce qu'il faut transmettre, à quel moment, et comment le faire.</li>
+                <li><strong>Plus d'autonomie</strong> : vous pouvez gérer la préparation comptable à votre rythme, sans contrainte d'horaires ou de déplacements.</li>
+                <li><strong>Un gain de temps réel</strong> : fini les impressions, les scans en vrac, les allers-retours, les oublis.</li>
+                <li><strong>Une meilleure visibilité sur votre activité</strong> : vous visualisez vos flux bancaires, vos dépenses, vos rentrées, mois par mois.</li>
+                <li><strong>Une relation apaisée avec votre expert-comptable</strong> : chacun sait où il en est, les relances sont réduites, la communication est plus fluide.</li>
+            </ul>
+            
+            <h3>4.3 Ce que le cabinet gagne</h3>
+            <ul>
+                <li>Moins de relances et d'échanges chronophages</li>
+                <li>Des pièces déjà classées et associées, prêtes à être saisies ou intégrées dans les outils de production comptable</li>
+                <li>Une saisie accélérée, donc une charge réduite</li>
+                <li>Un accompagnement renforcé, car on peut consacrer plus de temps au conseil et moins à la récupération des justificatifs</li>
+            </ul>
+            
+            <h2>5. Comment ça se passe concrètement ?</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <h4>Étape 1 : Mise en place de l'accès</h4>
+                    <p>Nous vous envoyons un lien de création de compte sur mygespro.pilotz.fr. Vous choisissez un mot de passe sécurisé et accédez immédiatement à votre espace personnel.</p>
+                </div>
+                
+                <div class="step">
+                    <h4>Étape 2 : Connexion bancaire (sécurisée)</h4>
+                    <p>Vous connectez votre compte bancaire à l'application. Cela permet d'automatiser la récupération des flux. Cette connexion est agréée et conforme DSP2, comme toutes les solutions agréées par l'ACPR (Banque de France).</p>
+                </div>
+                
+                <div class="step">
+                    <h4>Étape 3 : Dépôt des justificatifs</h4>
+                    <p>Chaque semaine ou chaque mois, vous vous connectez et vous déposez les justificatifs en les liant aux mouvements. Vous pouvez le faire en quelques minutes, depuis votre téléphone ou ordinateur.</p>
+                </div>
+                
+                <div class="step">
+                    <h4>Étape 4 : Intégration comptable</h4>
+                    <p>De notre côté, nous récupérons les données depuis mygespro.pilotz.fr et nous procédons à leur intégration automatique dans notre outil comptable.</p>
+                </div>
+            </div>
+            
+            <h2>6. Des cas concrets d'utilisation</h2>
+            
+            <div class="case-study">
+                <h4>Cas n°1 : L'auto-entrepreneur en prestation de services</h4>
+                <p>Julien, développeur freelance, reçoit chaque mois une quinzaine de paiements de clients. Avant, il scannait ses factures, les rangeait dans un dossier, et oubliait souvent de les envoyer. Désormais, il connecte son compte à mygespro.pilotz.fr, voit apparaître ses encaissements, et dépose les factures correspondantes une fois par semaine. Il gagne 2h par mois.</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>Cas n°2 : La TPE avec un salarié et des frais professionnels</h4>
+                <p>Sophie gère une boutique en ligne. Elle a des frais de publicité, d'achat de stock, et des notes de frais de son salarié. Tous les justificatifs sont transmis dans mygespro.pilotz.fr, avec un classement clair. Son comptable n'a plus besoin de la relancer 4 fois par trimestre.</p>
+            </div>
+            
+            <div class="case-study">
+                <h4>Cas n°3 : Le cabinet comptable débordé</h4>
+                <p>Depuis la mise en place de mygespro.pilotz.fr pour certains de nos clients, le temps passé à collecter les pièces a été divisé par deux. Les clients sont plus autonomes, la saisie est plus fluide, et la relation est plus sereine.</p>
+            </div>
+            
+            <h2>7. Une solution conforme et pérenne</h2>
+            
+            <h3>7.1 Sécurité des données</h3>
+            <p>Les données sont hébergées en France, sur des serveurs certifiés, et respectent les normes ISO/IEC 27001 et RGPD.</p>
+            
+            <h3>7.2 Conformité bancaire</h3>
+            <p>La connexion aux comptes est assurée via des agrégateurs bancaires agréés par l'Autorité de Contrôle Prudentiel et de Résolution (ACPR). Aucune opération bancaire n'est possible : seule la lecture des flux est autorisée.</p>
+            
+            <h3>7.3 Pérennité de la plateforme</h3>
+            <p>mygespro.pilotz.fr est une solution en croissance, utilisée par de plus en plus de clients. Elle évolue régulièrement pour s'adapter aux besoins des utilisateurs.</p>
+            
+            <h2>Conclusion : et si vous passiez à mygespro.pilotz.fr dès aujourd'hui ?</h2>
+            <p>La comptabilité ne doit pas être un frein au développement de votre activité. Avec mygespro.pilotz.fr, vous avez une solution simple, sécurisée et efficace pour préparer votre saisie comptable, gagner du temps, améliorer la relation avec votre expert-comptable, et vous concentrer sur l'essentiel : votre métier.</p>
+            
+            <div class="highlight">
+                <p>Nous vous proposons de passer à cette solution dès maintenant. L'accès est rapide, l'accompagnement est assuré, et les bénéfices sont immédiats.</p>
+                <p>Ce service est facturé en plus, mais il est rentable dès le premier mois, et vous offre un confort de gestion incomparable.</p>
+            </div>
+            
+            <div class="cta-section">
+                <a href="contact.html" class="cta">Demander une démonstration</a>
+                <p>N'hésitez pas à nous contacter pour une démonstration ou un accompagnement personnalisé à la mise en place.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>MYGESPRO - Association de Gestion et de Comptabilité</p>
+            <p>© 2025 - Tous droits réservés</p>
+        </div>
+    </footer>
+</body>
+</html>
